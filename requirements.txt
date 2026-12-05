@@ -1,0 +1,7 @@
+pnpl
+torch
+lightning
+torchmetrics
+scikit-learn
+numpy
+matplotlib
