@@ -6,13 +6,13 @@
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=128G
-#SBATCH --time=06:00:00
+#SBATCH --time=12:00:00
 #SBATCH --output=%x_%j.out
 
 # --- Activation de l'environnement Python (cree avec scripts/setup_env.sh)
 source ~/miniforge3/bin/activate libribrain
 
-# --- Dossier des donnees LibriBrain (le meme que pour download_data.py)
+# --- Dossier des donnees LibriBrain (dans ton Home : /project n existe pas sur Juliet)
 DATA=$HOME/libribrain_data
 
 SEED=${1:-42}

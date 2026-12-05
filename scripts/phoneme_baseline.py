@@ -30,6 +30,8 @@ parser.add_argument("--out_dir", default="results", help="dossier des resultats"
 parser.add_argument("--seed", type=int, default=42)
 parser.add_argument("--epochs", type=int, default=15)
 parser.add_argument("--num_workers", type=int, default=8)
+parser.add_argument("--cache_dir", default=os.path.expanduser("~/libribrain_cache"),
+                    help="dossier ou on garde les moyennes deja calculees (pour aller plus vite)")
 args = parser.parse_args()
 os.makedirs(args.out_dir, exist_ok=True)
 debut_total = time.time()
@@ -51,6 +53,36 @@ averaged_test_dataset = GroupedDataset(test_dataset, grouped_samples=100)
 print(f"Train : {len(train_dataset)} signaux -> {len(averaged_train_dataset)} moyennes", flush=True)
 print(f"Validation : {len(val_dataset)} signaux -> {len(averaged_val_dataset)} moyennes", flush=True)
 print(f"Test : {len(test_dataset)} signaux -> {len(averaged_test_dataset)} moyennes", flush=True)
+
+
+# ---------------------------------------------------------------- calcul des moyennes UNE SEULE FOIS
+# Les groupes de 100 sont toujours les memes (comme dans le notebook). On calcule donc les moyennes
+# une fois, on les enregistre, et les epochs suivantes vont beaucoup plus vite. Le resultat est identique.
+from torch.utils.data import TensorDataset
+
+def figer(ds, nom):
+    os.makedirs(args.cache_dir, exist_ok=True)
+    chemin = os.path.join(args.cache_dir, f"{nom}.pt")
+    if os.path.exists(chemin):
+        x, y = torch.load(chemin)
+        print(f"  {nom} : charge depuis {chemin}", flush=True)
+    else:
+        debut = time.time()
+        xs, ys = [], []
+        for xb, yb in DataLoader(ds, batch_size=64, shuffle=False, num_workers=args.num_workers):
+            xs.append(xb.float())
+            ys.append(yb)
+        x, y = torch.cat(xs), torch.cat(ys)
+        torch.save((x, y), chemin)
+        print(f"  {nom} : calcule en {(time.time()-debut)/60:.1f} min et enregistre", flush=True)
+    return TensorDataset(x, y)
+
+print("Preparation des donnees (la premiere fois, cela peut prendre du temps)...", flush=True)
+averaged_train_dataset = figer(averaged_train_dataset, "train_moyennes")
+averaged_val_dataset = figer(averaged_val_dataset, "val_moyennes")
+averaged_test_dataset = figer(averaged_test_dataset, "test_moyennes")
+val_dataset = figer(val_dataset, "val_seuls")
+test_dataset = figer(test_dataset, "test_seuls")
 
 
 # ---------------------------------------------------------------- modele (identique au notebook)
@@ -125,6 +157,7 @@ def validate(loader, module, nb_classes=39):
 
 resultats = {"seed": args.seed, "epochs": args.epochs,
              "train_signaux": len(train_dataset), "train_moyennes": len(averaged_train_dataset),
+             "val_signaux": len(val_dataset), "test_signaux": len(test_dataset),
              "temps_entrainement_min": round(duree_train / 60, 1)}
 
 for nom, ds in [("val_seuls", val_dataset), ("val_moyennes", averaged_val_dataset),
