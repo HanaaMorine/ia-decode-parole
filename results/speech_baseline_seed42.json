@@ -1,0 +1,16 @@
+{
+  "seed": 42,
+  "max_epochs": 15,
+  "epochs_faites": 15,
+  "train_fenetres": 233242,
+  "temps_entrainement_min": 8.0,
+  "val_f1_modele": 60.29,
+  "val_f1_hasard": 46.12,
+  "val_f1_toujours_parole": 42.62,
+  "test_f1_modele": 61.16,
+  "test_f1_hasard": 45.24,
+  "test_f1_toujours_parole": 42.78,
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "memoire_gpu_max_Go": 0.13,
+  "temps_total_min": 13.1
+}
