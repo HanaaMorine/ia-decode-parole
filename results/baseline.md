@@ -1,14 +1,10 @@
-# Résultats des baselines (F1-macro)
+# Résultats des baselines sur Juliet (F1-macro)
 
-## Classification des phonèmes (Hanaa)
+Modèles de référence d'Oxford, entraînés sur **toutes les données d'entraînement** (partition `train`), serveur Juliet (MesoNET), GPU NVIDIA A100 80 Go.
 
-| Version | Données | Seed | Val moyennée | Test moyenné | Hasard | Temps | GPU |
-|---|---|---|---|---|---|---|---|
-| Colab (tutoriel) | Sherlock1 séances 1-9 (≈ 6 %) | 42 | 13,01 % | – | 1,89 % | ≈ 15 min | T4 |
-| Juliet | toutes (train) | 42 | à compléter | à compléter | | | A100 |
+| Tâche | Seed | Validation | Test | Hasard (val / test) | Référence article | Temps d'entraînement |
+|---|---|---|---|---|---|---|
+| Détection de la parole | 42 | **60,29 %** | **61,16 %** | 46,12 % / 45,24 % | 68,04 % | 8 min |
+| Classification des phonèmes (signaux moyennés par 100) | 42 | à venir | à venir | | 60,39 % | |
 
-## Détection de la parole (Hajer)
-
-| Version | Données | Seed | Val | Test | Hasard | Temps | GPU |
-|---|---|---|---|---|---|---|---|
-| Colab (tutoriel) | Sherlock1 + Sherlock2 | 42 | à compléter | à compléter | | | T4 |
+Remarque : le score de référence de l'article est mesuré sur le *holdout* (données secrètes de la compétition), nos scores sur la validation et le test.
