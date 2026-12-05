@@ -13,7 +13,7 @@
 source ~/miniforge3/bin/activate libribrain
 
 # --- Dossier des donnees LibriBrain (le meme que pour download_data.py)
-DATA=/project/m26111/libribrain/data
+DATA=$HOME/libribrain_data
 
 SEED=${1:-42}
 echo "Noeud : $(hostname)  |  GPU : $CUDA_VISIBLE_DEVICES  |  Seed : $SEED"
